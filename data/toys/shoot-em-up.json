@@ -6,7 +6,7 @@
   "start": "Start",
   "source": {
     "format": "Twine 1 / Sugarcane 1.2",
-    "importedFrom": "/Users/arcades/Documents/GitHub/writing-archive/_archive/twine/shootemup.html"
+    "importedFrom": "writing-archive/_archive/twine/shootemup.html"
   },
   "passages": [
     {
