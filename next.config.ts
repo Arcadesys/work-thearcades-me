@@ -7,8 +7,9 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   // Toy and Lab art moved from www.thearcades.me lives in its Vercel Blob store.
+  // Name that store exactly: a wildcard would optimize images from anyone's.
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    remotePatterns: [{ protocol: 'https', hostname: 'puhixbchomgvn0ti.public.blob.vercel-storage.com' }],
   },
   // The default résumé edition has one address: /resume (#50).
   async redirects() {
