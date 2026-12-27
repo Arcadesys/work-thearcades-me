@@ -16,8 +16,9 @@
 <link rel="preload" as="image" href="streetN-IXCF74GT.jpg">
 <link rel="preload" as="image" href="day-G7VTKA67.jpg">
 <link rel="preload" as="image" href="sky-QZ4ZM7M2.jpg">
-<link rel="modulepreload" href="game-4DQQCTT6.js">
+<link rel="modulepreload" href="game-7FRFSJOU.js">
 <link rel="modulepreload" href="chunk-UJAYANLG.js">
+<link rel="modulepreload" href="chunk-3TXHFKDN.js">
 <style>
 :root{
  color-scheme:dark;
@@ -385,6 +386,39 @@ dialog.screening{width:min(96vw,1240px);height:min(94dvh,930px);background:#1314
  .insideChat #conversation #response{max-height:30dvh}
 }
 
+#agentDialog{width:min(620px,96vw);height:min(795px,94dvh);overflow:hidden}
+#agentDialog>header{gap:1rem;flex:none}
+#agentDialog iframe{display:block;width:100%;min-height:0;flex:1;border:0}
+#agentWait{padding:1.5rem}
+#liveInput,#chatActions{flex:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#chatActions button{flex:1 1 auto;min-height:46px;padding:.44em .66em;font-size:1.0625rem}
+#liveInput input{display:block;flex:1 1 8rem;min-width:6rem;color:#15132a;background:white}
+#liveInput input::placeholder{color:#575369}
+#chatActions #keyButton{border-color:var(--focus)}
+#chatActions #chooseMode{color:var(--gold)}
+#quick button,#chatActions button{overflow-wrap:anywhere}
+.insideChat #conversation:not(.reading){max-height:65dvh}
+@media(max-width:605px){
+ #agentDialog header{padding:10px 14px}
+ #agentDialog #agentBack{min-height:48px;padding:.5em .65em}
+ #liveInput,#chatActions{gap:7px}
+ #chatActions button{font-size:1rem}
+ .insideChat #conversation:not(.reading){max-height:72dvh}
+ .insideChat #conversation:has(#dictate:not([hidden])) #liveInput input{flex-basis:100%}
+}
+@media(max-height:510px){
+ .insideChat #conversation:not(.reading){max-height:calc(100dvh - var(--top) - var(--bottom));overflow-y:auto}
+ #chatActions,#liveInput{gap:6px}
+ #chatActions button{font-size:1rem}
+}
+#liveInput button{flex:1 1 auto}
+#chatActions:has(#chooseMode:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+#chatActions:has(#chooseMode:not([hidden])) button{padding-inline:.38em}
+@media(max-width:355px){
+ .insideChat #conversation #chatActions:has(#chooseMode:not([hidden])){gap:5px}
+ .insideChat #conversation #chatActions:has(#chooseMode:not([hidden])) button{padding-inline:.26em}
+}
+
 </style>
 </head>
 <body>
@@ -430,6 +464,17 @@ dialog.screening{width:min(96vw,1240px);height:min(94dvh,930px);background:#1314
   <div id="chatLines" role="region" aria-label="Recent dialogue" tabindex="0"></div>
  </section>
  <div id="quick" hidden><button id="offer">Order</button><button id="tip">Local tip</button></div>
+ <div id="liveInput" hidden>
+  <label class="sr" for="visitorLine">What would you like to say?</label>
+  <input id="visitorLine" placeholder="Say something…" maxlength="400" autocomplete="off">
+  <button id="dictate" hidden>Dictate</button>
+  <button class="primary" id="ask">Send</button>
+ </div>
+ <div id="chatActions">
+  <button id="audioChat">Enable sound</button>
+  <button id="chooseMode" hidden>Recordings</button>
+  <button id="keyButton" aria-haspopup="dialog" hidden>Use my key</button>
+ </div>
 
 </section>
 <dialog aria-labelledby="controls-title">
@@ -487,6 +532,7 @@ dialog.screening{width:min(96vw,1240px);height:min(94dvh,930px);background:#1314
  </section>
  <div id="options" tabindex="0" role="region" aria-label="Street controls">
   <button id="browse" class="primary">Visit a bar or shop</button>
+  <button id="agentOptions" aria-haspopup="dialog">Live chat · Use my ElevenLabs key</button>
   <button id="viewCast" aria-keyshortcuts="C">View the cast · C</button>
   <div class="pair">
    <label>Light and weather<select id="weather">
@@ -525,8 +571,15 @@ dialog.screening{width:min(96vw,1240px);height:min(94dvh,930px);background:#1314
   </details>
  </div>
 </dialog>
+<dialog id="agentDialog" aria-labelledby="agentTitle">
+ <header>
+  <h2 id="agentTitle">Live chat</h2>
+  <button class="primary" id="agentBack">Back</button>
+ </header>
+ <p id="agentWait" role="status">Opening live chat settings…</p>
+</dialog>
 <div id="announce" class="sr" role="status"></div>
 </div>
-<script type="module" src="start-MCUFBPAB.js"></script>
+<script type="module" src="start-SRUJZ7WV.js"></script>
 </body>
 </html>
