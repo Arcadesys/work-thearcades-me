@@ -53,6 +53,13 @@ export default function JazztownPage() {
           <p><strong>Join in</strong>Choose Talk or Join, then pick a reply. Turn on sound to overhear the toons, or follow along with captions.</p>
         </div>
         <a className={styles.cast} href={play + '#cast'}>Meet all 73 toons <span aria-hidden="true">→</span></a>
+        <h2>Recorded moments or live chat</h2>
+        <p className={styles.voices}>
+          Recorded conversations work without an account. For live replies from Benny,
+          Fenton, Valerie and Ky, open <strong>Controls</strong> and choose <strong>Live chat</strong>.
+          You’ll need your own ElevenLabs key and credits. The game can find your Jazztown
+          agents or ask before creating missing ones in your account.
+        </p>
         <p className={styles.note}>
           This 3D game downloads about 50 MB when you start. It needs WebGL 2.
           If the walk feels slow, open Controls and set Graphics to Performance.
