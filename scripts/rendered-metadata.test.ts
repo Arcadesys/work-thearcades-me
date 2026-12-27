@@ -209,3 +209,13 @@ test('Jazztown has a single indexable game page with a playable link and its own
   assert(sitemap.includes(address + '<'));
   assert(!sitemap.includes(address + '/play.html'));
 });
+
+test('public articles and studies offer sharing and only curated posts link to fiction', () => {
+  for (const post of publicPosts()) {
+    const source = html('/blog/' + post.slug);
+    assert.match(source, /class="reading-share"/);
+    assert.equal(source.includes('class="story-link"'), ['my-writing-harness', 'talk-draft-iterate-building-heinlein', 'why-i-built-heinlein'].includes(post.slug));
+  }
+  assert.match(html('/work/heinlein'), /class="reading-share"/);
+  assert.match(html('/blog/my-writing-harness'), /novels\/it-takes-a-zoo\/cold-boot\?utm_source=work&amp;utm_medium=site&amp;utm_campaign=reading_handoff/);
+});

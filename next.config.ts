@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
   },
   // The default résumé edition has one address: /resume (#50).
   async redirects() {
-    return [{ source: '/resume/ai-builder', destination: '/resume', permanent: true }];
+    return [
+      { source: '/resume/ai-builder', destination: '/resume', permanent: true },
+      // Cached shares from before the generated cards acquired a named image ID.
+      ...['/work/bunch', '/work/ai-enablement', '/blog/four-stages-nobody-tells-you-about', '/blog/context-engineering-is-a-soda-gun']
+        .map(path => ({ source: `${path}/opengraph-image`, destination: `${path}/opengraph-image/card`, permanent: true })),
+    ];
   },
   async rewrites() {
     return [

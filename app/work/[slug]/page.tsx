@@ -1,3 +1,4 @@
+import { ShareReading } from '@/components/share-reading';
 import { relatedPosts } from '@/lib/blog';
 import { BlogPostList } from '@/components/blog-post-list';
 import type { Metadata } from 'next';
@@ -152,6 +153,7 @@ export default async function CaseStudyPage(props: PageProps<'/work/[slug]'>) {
             </aside>
           )}
 
+          <ShareReading path={`/work/${study.slug}`} title={study.title} kind="case study" />
           <section className="case-page-footer" aria-labelledby="case-conversation-heading">
             <h2 id="case-conversation-heading">Have a problem in this neighborhood?</h2>
             <p className="lede">
