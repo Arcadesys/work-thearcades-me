@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { ShareReading } from '@/components/share-reading';
+import { postHref } from '@/lib/original-edition';
 import { PostTags, RelatedReading } from '@/components/blog-post-list';
 import { SubscribeForm } from '@/components/subscribe-form';
 import { publicPosts, postBySlug, displayDate, displayBuildDate, relatedWork, relatedReading, splitAtReadingPeak, articleBody, archiveLinks } from '@/lib/blog';
@@ -11,6 +13,12 @@ import { newsletter } from '@/lib/content';
 import { blogPostMetadata, blogPostJsonLd, breadcrumbJsonLd } from '@/lib/site-metadata';
 import { JsonLd } from '@/lib/json-ld';
 import sources from '@/content/blog-sources.json';
+const fictionLinks = new Map([
+  ['my-writing-harness', ['/novels/it-takes-a-zoo/cold-boot', 'Read Cold Boot, the opening chapter of It Takes a Zoo']],
+  ['talk-draft-iterate-building-heinlein', ['/projects/on-writing/novel-writing-is-just-engineering-with-more-steps', 'Read Novel Writing Is Just Engineering With More Steps']],
+  ['why-i-built-heinlein', ['/books/estelles-children', 'Explore the book behind the layouts, Estelle’s Children']],
+]);
+
 export const dynamicParams = false;
 export function generateStaticParams() { return publicPosts().map(post => ({ slug: post.slug })); }
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
@@ -23,6 +31,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
   if (!post) notFound();
   const source = (sources as Record<string, { url?: string; kind?: string }>)[post.slug];
   const work = relatedWork(post);
+  const story = fictionLinks.get(post.slug);
   const related = relatedReading(post);
   const body = articleBody(post);
   const isWizwor = post.slug === 'wizwor';
@@ -51,6 +60,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
     <h1>{post.title}</h1><time dateTime={post.publishDate}>{displayDate(post.publishDate)}</time>
     {post.buildDate && <p>Build date: <time dateTime={post.buildDate}>{displayBuildDate(post.buildDate)}</time></p>}
     <PostTags post={post} />
+    {story && <a className="story-link" href={`https://www.thearcades.me${story[0]}?utm_source=work&utm_medium=site&utm_campaign=reading_handoff&utm_content=${post.slug}`}>{story[1]} <span aria-hidden="true">→</span></a>}
     {post.hero?.caption ? <figure className="blog-hero-figure">{heroImage}<figcaption>{post.hero.caption}</figcaption></figure> : heroImage}
     {work.length > 0 && <aside className="blog-related" aria-label="Featured work">{work.map(study => <p key={study.slug}>Featured work: <Link href={`/work/${study.slug}`}>{study.title}</Link></p>)}</aside>}
     {isWizwor ? <>
@@ -87,6 +97,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
     </aside>}
     {source?.url && <p className="blog-provenance">Originally published on <a href={source.url}>The Arcades</a> on {displayDate(post.publishDate)}.</p>}
     {source?.kind === 'archive' && <p className="blog-provenance">From my writing archive. Published here on {displayDate(post.publishDate)}.</p>}
+    <ShareReading path={postHref(post.slug)} title={post.title} kind="article" />
     <RelatedReading items={related} />
     <Link className="back-link" href="/blog">← All posts</Link>
   </article>;

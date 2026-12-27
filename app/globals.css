@@ -2623,3 +2623,15 @@ main [id] { scroll-margin-top: 16px; }
 .case-snapshot dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
 .case-snapshot dt { font-weight: 700; margin-bottom: 6px; }
 .case-snapshot dd { margin: 0; font-size: 1.125rem; line-height: 1.6; }
+
+.story-link, .reading-share {
+  display: block;
+  margin-block: 1.25rem;
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.story-link { padding-block: .75rem; text-decoration: underline; text-underline-offset: .2em; }
+.reading-share .btn { min-height: 48px; font-size: 1.125rem; cursor: pointer; }
+.reading-share [role="status"] { display: block; overflow-wrap: anywhere; user-select: all; }
+.story-link:focus-visible, .reading-share .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
