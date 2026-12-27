@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15132a">
+<title>Jazztown · Clampett</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="brick-DIWJX5FH.jpg">
+<link rel="preload" as="image" href="brickN-SYD2PM2A.jpg">
+<link rel="preload" as="image" href="stone-F4AS2LED.jpg">
+<link rel="preload" as="image" href="stoneN-UBMDJ6UB.jpg">
+<link rel="preload" as="image" href="street-N7IX6RZY.jpg">
+<link rel="preload" as="image" href="streetN-IXCF74GT.jpg">
+<link rel="preload" as="image" href="day-G7VTKA67.jpg">
+<link rel="preload" as="image" href="sky-QZ4ZM7M2.jpg">
+<link rel="modulepreload" href="game-4DQQCTT6.js">
+<link rel="modulepreload" href="chunk-UJAYANLG.js">
+<style>
+:root{
+ color-scheme:dark;
+ --ink:#121329;--paper:#fffaec;--gold:#ffdc80;--line:#efd7a7;--focus:#74ffff;
+ --gap:clamp(10px,1.45vw,26px);--base:clamp(1.25rem,1.35vw,1.65rem);
+ --left:max(var(--gap),env(safe-area-inset-left));--right:max(var(--gap),env(safe-area-inset-right));
+ --top:max(var(--gap),env(safe-area-inset-top));--bottom:max(var(--gap),env(safe-area-inset-bottom))
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#19162e;color:var(--paper);font:600 var(--base)/1.36 'Avenir Next',system-ui,sans-serif}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas.hot{cursor:pointer}
+button.aimed{outline:4px solid white;outline-offset:4px;box-shadow:0 0 0 8px #141329}
+button,select,input{color:inherit;background:var(--ink);font:inherit;font-weight:700;line-height:1.22;border:2px solid var(--line);padding:.56em .93em;min-height:52px;min-width:48px;border-radius:13px;max-width:100%}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button,#caption,aside{box-shadow:0 3px 0 #090a20d9,0 6px 20px #0c061f55}
+button:hover,button:active,select:hover{background:#463663}
+button:disabled{cursor:default;color:#dfd9e0;background:#282439}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible,summary:focus-visible{outline:4px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 8px #141329}
+button.primary,#mic,#send,#invite{background:var(--gold);border-color:#fff0c0;color:var(--ink)}
+button.primary:hover,#mic:hover,#invite:hover,#send:hover{background:#fff7d7}
+button.primary:disabled,#mic:disabled,#send:disabled{background:#c5bdd1;color:#40384e;border-color:#9e8eac}
+#hud{position:fixed;left:var(--left);right:var(--right);top:var(--top);display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:start;pointer-events:none}
+#hud button,#lower button{pointer-events:auto}
+#cast{display:flex;flex-wrap:wrap;gap:12px}
+#hud button{border-radius:16px;background:#14132af5}
+#hud button:hover{background:#402d5b}
+#hud #sound{background:#fff1c5;color:var(--ink);border-color:#493440}
+#hud #sound:hover{background:white}
+#lower{position:fixed;bottom:var(--bottom);left:var(--left);right:var(--right);display:flex;flex-direction:column;align-items:center;gap:13px;pointer-events:none}
+aside,#caption{background:#121329f7;border-radius:14px;padding:.61em 1em;text-align:center;max-width:min(94vw,52em);text-wrap:pretty}
+aside{display:flex;align-items:center;gap:.6em}
+aside b{letter-spacing:.06em}
+aside i{height:1.3em;border-left:2px solid #9d8c9a;margin-inline:.23em}
+#caption{color:white;font-size:clamp(1.375rem,1.74vw,2rem)}
+#caption b{margin-right:.34em}
+b,label,h1,h2,summary{color:var(--gold)}
+b{font-weight:800}
+#pad{display:none;position:fixed;bottom:var(--bottom);left:var(--left);grid-template-columns:repeat(3,58px);gap:7px}
+#pad button{font-size:30px;min-height:54px;padding:0;user-select:none;-webkit-user-select:none;touch-action:none}
+#invite{font-weight:800}
+body:has(#caption:not([hidden])) aside,body:has(#invite:not([hidden])) aside,body.tracking :is(#pad,aside),.speaking :is(#hud,#pad,#lower),.clean :is(#hud,#pad,#lower){display:none!important}
+body.tracking canvas{cursor:default}
+.speaking canvas{pointer-events:none}
+#conversation,dialog{background:#111228f7;border:2px solid var(--line);border-radius:21px;color:var(--paper);padding:18px 22px;box-shadow:0 15px 48px #06061588}
+#conversation{position:fixed;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(790px,96vw);max-height:49dvh;overflow:auto;overflow-wrap:anywhere}
+header,form{display:flex;gap:12px;align-items:center}
+#target{flex:1;font-size:1.14em}
+#message{color:#161328;background:#fffcf7;min-width:0;flex:1;font-weight:600;border-color:white}
+#message::placeholder{color:#595361}
+#status{color:#ffe298;max-height:10dvh;overflow:auto;margin:.4em 0}
+#response{max-height:16dvh;overflow:auto;margin-bottom:.45em;line-height:1.3}
+#response>div+div{margin-top:.48em}
+#response:empty{display:none}
+#mic[aria-pressed=true]{background:#fff;border-color:#ff7587;box-shadow:0 0 0 2px #ff7587}
+dialog{width:min(680px,95vw);max-height:min(94dvh,1100px);padding:0;overflow:hidden;background:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#080620b3;backdrop-filter:blur(5px)}
+dialog header{padding:16px 22px;justify-content:space-between;border-bottom:1px solid #726079}
+h1,h2,p{margin:0}h1{font-size:1.47em;letter-spacing:-.025em}h2,summary{font-size:1.06em}
+#options{padding:18px 22px 22px;display:grid;gap:18px;overflow:auto;overscroll-behavior:contain;scroll-padding:14px}
+#options .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:grid;gap:7px;font-weight:700}
+select{color:var(--paper);width:100%;padding:.46em .6em;background:#282340}
+#options button{padding:.5em .68em}
+#options section{display:grid;gap:11px}
+summary{display:list-item;font-weight:700;padding:11px 0;min-height:50px}
+details{border-top:1px solid #726079}
+details p{margin:.48em 0}
+#keys{display:grid;grid-template-columns:max-content auto;gap:.39em .92em}
+#keys b{text-align:right}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (pointer:coarse),(max-width:760px){
+ :root{--base:1.125rem;--gap:11px}
+ aside{display:none}
+ #pad{display:grid}
+ #hud{gap:9px;grid-template-columns:1fr auto}
+ #cast{grid-row:1/3;flex-direction:column;align-items:flex-start;gap:9px}
+ #sound{grid-column:2;grid-row:2;justify-self:end}
+ #help{grid-column:2;grid-row:1;justify-self:end}
+ #hud button{padding:.5em .66em;font-size:1rem;min-height:49px;border-radius:13px}
+ #caption{font-size:1.19rem;line-height:1.25;padding:.43em .72em}
+ body:not(.tracking) #lower{bottom:calc(var(--bottom) + 128px)}
+ #lower{gap:11px}
+ #conversation{padding:12px;max-height:54dvh;bottom:max(6px,env(safe-area-inset-bottom))}
+ #conversation button,dialog button{padding:.44em .61em;min-height:48px}
+ #conversation header,form{gap:9px}
+ #message{padding:.47em .55em}
+ dialog header{padding:12px 16px}#options{padding:15px 16px;gap:14px}
+ #options .pair{gap:11px}
+ h1{font-size:1.32em}
+}
+@media (max-width:565px){
+ #conversation header{display:grid;grid-template-columns:1fr 1fr}
+ #target{grid-column:1/-1}
+ #conversation{line-height:1.25}
+ #keys{grid-template-columns:1fr;gap:.15em}
+ #keys b{text-align:left;margin-top:.42em}
+ #options .pair{grid-template-columns:1fr}
+ #status{max-height:12dvh}
+ #response{max-height:16dvh}
+}
+@media (max-height:510px){
+ #hud{grid-template-columns:1fr auto auto}
+ #cast{flex-direction:row;grid-row:auto}
+ #sound,#help{grid-column:auto;grid-row:auto}
+ #hud button{padding:.43em .57em;font-size:1rem;min-height:46px}
+ #pad{grid-template-columns:repeat(3,50px)}
+ #pad button{min-height:48px}
+ body:not(.tracking) #lower{left:calc(var(--left) + 168px);bottom:var(--bottom)}
+ #conversation{max-height:58dvh;padding:10px 15px}
+ #conversation button,#message{min-height:46px;padding:.38em .59em}
+ #status{max-height:15dvh}
+ #response{max-height:19dvh}
+ #caption{max-height:25dvh;overflow:auto;pointer-events:auto}
+ dialog header{padding:9px 14px}
+}
+@media(max-width:560px) and (max-height:510px){
+ #hud{grid-template-columns:1fr auto}
+ #cast{grid-row:1/3}
+ #sound{grid-row:2;grid-column:2}
+ #lower{left:var(--left)!important}
+ body:not(.tracking) #lower{bottom:calc(var(--bottom) + 116px)}
+}
+#hud #places,#hud #outside{color:var(--gold)}
+#cast{align-items:center}
+body.tracking #places,.indoors #follow,.indoors aside,body:has(#enter:not([hidden])) aside{display:none}
+#placeName{background:#131429ec;color:var(--gold);padding:.52em .75em;border-radius:12px;font-weight:800}
+#enter,#inviteBoth,#other{min-height:52px}
+#talkActions{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}
+#talkActions:has(#invite[hidden]){display:none}
+#enter,#inspect{font-weight:800}
+#inspect{background:#17152ef5;border-color:var(--gold);color:var(--gold);min-height:52px}
+#inspect:hover,#inspect:focus-visible{background:#443561;color:var(--paper)}
+body:has(#inspect:not([hidden])) aside{display:none}
+#directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:12px;padding:16px 21px 22px;overflow:auto;overscroll-behavior:contain;scroll-padding:16px}
+#directory p,#directory h2{grid-column:1/-1}
+#directory h2{margin-top:.25em}
+#directory button{text-align:left;padding:.58em .78em;background:#282540}
+#directory button:hover,#directory button:focus-visible{background:#443556}
+#directory b,#directory span{display:block}
+#directory span{font-weight:600;margin-top:.25em;font-size:.92em}
+#friends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px;padding:20px;overflow:auto;overscroll-behavior:contain;scroll-padding:14px}
+#friends p,#friends h2{grid-column:1/-1}
+#friends button{text-align:left;padding:.69em .76em;background:#282540}
+#friends button:hover,#friends button:focus-visible{background:#443556}
+#friends p:last-child{font-size:.94em}
+#options>button#browse{font-weight:800}
+#quick{display:flex;gap:9px;flex-wrap:wrap;margin:.4em 0 .56em}
+#quick button{padding:.43em .68em}
+#quick button:not(:disabled){background:#2b2545}
+#quick button:hover:not(:disabled){background:#493768}
+#localLink{display:inline-flex;align-items:center;min-height:48px;color:var(--gold);text-underline-offset:4px;padding:0 5px}
+#localLink:focus-visible{outline:4px solid var(--focus)}
+.insideChat #status:empty{display:none}
+.insideChat #conversation{max-height:54dvh}
+.insideChat #response{max-height:16dvh}
+.insideChat #response>div+div{border-top:1px solid #7b6b88;padding-top:.4em}
+@media (max-width:990px){
+ #placeName{display:none}
+}
+@media(max-width:760px),(pointer:coarse){
+ #cast{align-items:flex-start}
+ #placeName{display:none}
+ #directory{gap:10px;padding:15px}
+ #talkActions{gap:8px}
+ #talkActions button,#enter{font-size:1rem;min-height:48px;padding:.47em .64em}
+ .insideChat #conversation{max-height:56dvh}
+ #quick button{font-size:1rem}
+}
+@media(max-width:605px){
+ #directory{grid-template-columns:1fr}
+ #quick{gap:7px}
+ #quick button{padding:.42em .54em;min-height:45px}
+ .insideChat #conversation header{display:flex;flex-wrap:wrap;gap:8px}
+ .insideChat #target{font-size:1.04em;min-width:66px}
+ .insideChat #conversation header button{font-size:1rem}
+ #talkActions{display:grid;grid-template-columns:auto auto}
+ #inviteBoth:has(+[hidden]){grid-column:1/-1;justify-self:center}
+ #friends{gap:10px;padding:15px}
+ #friends button{font-size:1.1rem;padding:.65em .42em}
+ .insideChat #status{font-size:1rem;max-height:9dvh}
+}
+/* Keep the action row and typing controls anchored. The transcript alone
+   scrolls on a short screen or in a long back-and-forth. */
+.insideChat #conversation{display:flex;flex-direction:column;gap:10px;overflow:hidden;max-height:56dvh}
+.insideChat #conversation :is(header,#quick,form){flex-shrink:0}
+.insideChat #transcript{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;gap:6px}
+.insideChat #status{margin:0;line-height:1.28;max-height:2.56em;flex:none}
+/* Always show the complete disclosure before someone turns on the mic. */
+.insideChat #status[data-notice]{max-height:none}
+.insideChat #conversation:has(#status[data-notice]){overflow-y:auto}
+.insideChat #response{margin:0;line-height:1.32;max-height:19dvh;min-height:0;overflow:auto;overscroll-behavior:contain}
+.insideChat #response>div+div{margin-top:.3em;padding-top:.26em}
+.insideChat #response:focus-visible{outline-offset:1px;box-shadow:none}
+.insideChat #quick{margin:0}
+.insideChat #conversation:has(#form[hidden]) #quick{flex-wrap:wrap}
+.insideChat #conversation:has(#form[hidden]) #quick a{margin-left:auto}
+@media(max-width:605px),(max-height:510px){
+ .insideChat #conversation{padding:10px 11px;gap:7px;font-size:1.125rem}
+ .insideChat #conversation header{display:flex;align-items:center;gap:6px}
+ .insideChat #quick{flex-wrap:nowrap;gap:6px}
+ .insideChat #conversation :is(button,input){font-size:1rem;padding:.4em .58em;min-height:46px}
+ .insideChat #conversation #quick button{min-height:44px;padding:.38em .52em}
+ .insideChat #target{font-size:1em;line-height:1.17}
+ .insideChat #status{font-size:1rem}
+ .insideChat #conversation:has(#form[hidden]) #quick a{margin-left:0}
+ .insideChat #response{max-height:22dvh}
+}
+@media(max-height:510px) and (min-width:561px){
+ #cast{gap:7px}
+ #hud button{padding:.4em .59em}
+ .insideChat #conversation{left:auto;right:var(--right);top:var(--top);bottom:var(--bottom);max-height:none;width:min(53vw,505px);transform:none;justify-content:center}
+ .insideChat #conversation #response{max-height:none}
+ .insideChat #transcript{flex:1 1 auto}
+ #talkActions{gap:8px}
+ #talkActions button{min-height:46px;padding:.43em .65em;font-size:1rem}
+}
+@media(max-height:510px) and (max-width:560px){
+ .insideChat #conversation{max-height:74dvh}
+}
+@media(max-height:335px){
+ .insideChat #conversation{overflow-y:auto}
+}
+@media (max-width:560px) and (max-height:510px){
+ #cast{flex-direction:column}
+}
+#chatInfo{display:flex;gap:10px;align-items:center;flex:none}
+#chatInfo #status{flex:1;min-width:0}
+#chatInfo #readChat{font-size:1rem;min-height:44px;flex:none;padding:.45em .65em}
+#conversation.reading{display:flex;flex-direction:column;justify-content:flex-start;inset:var(--top) auto var(--bottom) 50%;transform:translateX(-50%);width:min(810px,96vw);max-height:none;overflow:hidden;background:var(--ink)}
+#conversation.reading>:not(#reader){display:none!important}
+#reader{display:flex;flex-direction:column;min-height:0;gap:10px}
+#conversation #reader header{display:flex;justify-content:space-between;flex:none;gap:8px;flex-wrap:nowrap}
+#reader h2{font-size:clamp(1.25rem,4vw,1.7rem)}
+#chatLines{font-size:clamp(1.28rem,3.25vw,1.7rem);line-height:1.45;overflow:auto;overscroll-behavior:contain;padding:0 10px 8px}
+#chatLines:focus-visible{outline-offset:-3px;box-shadow:none}
+#chatLines p{padding:.52em .14em}
+#chatLines p+p{border-top:2px solid #9385a3}
+#chatLines b{display:block;color:var(--gold);font-weight:800}
+@media(max-height:610px){
+ #chatLines p{padding:.33em .1em}
+}
+@media(max-width:550px){
+ #chatInfo:has(#readChat:not([hidden])) #status[data-question]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+@media(forced-colors:active){button,select,dialog,input{border:2px solid ButtonText}}
+/* Character turntable. The stage is deliberately light against the dark street. */
+dialog.screening{width:min(96vw,1240px);height:min(94dvh,930px);background:#13142c}
+.screening header{flex:0 0 auto;padding:12px 20px}
+.screening h1{color:var(--gold);font-weight:900}
+#studio{
+ display:grid;grid-template-columns:clamp(295px,32%,380px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+ grid-template-areas:"find show" "list show";flex:1;min-height:0;overflow:auto;
+ font-size:clamp(1.125rem,1.4vw,1.375rem);overscroll-behavior:contain;scroll-padding:10px
+}
+#castFind{grid-area:find;display:grid;gap:12px;padding:17px 17px 0}
+#castSearch,#castGroup{width:100%;min-width:0;padding:.57em .68em;font-size:1em}
+#castSearch{background:var(--paper);color:var(--ink);color-scheme:light;border-color:var(--paper)}
+#castSearch::placeholder{color:#505065;opacity:1}
+#castGroup{border-color:#d2bca0}
+#castRoster{grid-area:list;min-height:0;display:flex;flex-direction:column}
+#castCount{padding:14px 18px 4px;color:var(--gold);font-weight:800}
+#castList{min-height:0;overflow:auto;display:grid;align-content:start;grid-auto-rows:max-content;gap:8px;padding:9px 13px 16px;scroll-padding:10px;scrollbar-color:#f1d49d #26263d;overscroll-behavior:contain}
+#castList button{position:relative;display:grid;gap:2px;text-align:left;border-color:transparent;background:#26273f;padding:10px 14px;box-shadow:none}
+#castList b{font-size:1.13em;font-weight:850;overflow-wrap:anywhere}
+#castList span{font-size:max(1.0625rem,.89em);font-weight:600;color:#e1dce8}
+#castList button:hover{background:#463957;border-color:var(--paper)}
+#castList button[aria-current]{background:var(--gold);color:var(--ink);border-color:#ffefbf;padding-right:37px}
+#castList button[aria-current]:after{content:"✓";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);font-weight:900;font-size:1.2em}
+#castList button[aria-current] b,#castName{color:var(--ink)}
+#castList button[aria-current] span{color:#28223c}
+#castShow{grid-area:show;background:#fff6e1;color:var(--ink);min-width:0;display:grid;grid-template-rows:auto minmax(265px,1fr) auto}
+#castNameplate{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:center;gap:10px;padding:16px 22px 0}
+#castName{font-weight:900;font-size:clamp(1.72rem,3.2vw,2.85rem);letter-spacing:-.04em;line-height:1.12;overflow-wrap:anywhere}
+#castRole{margin-top:.27em;font-size:1.025em;line-height:1.23;color:#4c3650}
+#castShow button{font-weight:800;line-height:1.14;background:#241e3d;color:var(--paper);border:2px solid transparent;box-shadow:0 3px 0 #18112236}
+#castShow button:hover{background:#46365e}
+#castNameplate button,#turntable button{display:grid;place-content:center;border-radius:50%;width:56px;height:56px;padding:0;font:800 2.7rem/1 system-ui,sans-serif}
+#castNameplate button{padding-bottom:.12em}
+#turntable{position:relative;isolation:isolate;min-height:0;display:grid;place-items:center;overflow:hidden;container-type:size}
+#turntable:before{content:"";position:absolute;border-radius:50%;width:min(82cqw,82cqh);aspect-ratio:1;background:linear-gradient(180deg,#ffd079 0%,#ffe9ad 82%,#fff0c7);outline:2px solid #f3c06b;outline-offset:7px;z-index:-1}
+#castShadow{height:5.8%;width:var(--shadow,30%);background:radial-gradient(ellipse,#69332460,transparent 70%);position:absolute;bottom:3.35%;pointer-events:none;z-index:-1}
+#turntable:not(.present) #castShadow,#turntable.closeup #castShadow{display:none}
+#turntable button{position:absolute;bottom:5%;font-size:2rem;z-index:1}
+#turnLeft{left:4%}
+#turnRight{right:4%}
+#turnRight svg{transform:scaleX(-1)}
+#turntable #castModel{position:absolute;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-7px}
+#turntable #castModel:active{cursor:grabbing}
+#turntable #castModel:focus-visible{outline:5px solid #0d4271;box-shadow:inset 0 0 0 3px white}
+#castLoad{position:absolute;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;text-align:center;max-width:90%}
+#castActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:4px clamp(16px,4vw,60px) 20px}
+#castActions button{padding:.58em .35em}
+#castActions button[aria-pressed=true]{background:#ffdb75;color:var(--ink);border-color:var(--ink)}
+#castShow button:disabled{background:#595368}
+#castShow.empty #turntable:before,#castShow.empty #turntable button,#castShow.empty #castActions{display:none}
+#castShow.empty #castNameplate{align-self:center;grid-row:1/-1}
+@media(min-width:761px) and (max-height:585px){
+ #studio{grid-template-rows:auto minmax(212px,1fr)}
+ #castShow{grid-template-rows:auto minmax(210px,1fr) auto}
+ #castList{overscroll-behavior:auto}
+}
+@media(max-width:760px){
+ dialog.screening{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:0;border-radius:0}
+ .screening header{padding:8px 13px;padding-top:max(8px,env(safe-area-inset-top))}
+ .screening h1{font-size:1.4rem}
+ #studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"find" "show" "list";font-size:1.125rem;align-content:start}
+ #castFind{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px 14px}
+ #castFind :is(select,input){min-height:48px;padding:9px 8px;font-size:1.0625rem}
+ #castShow{grid-template-rows:auto clamp(230px,calc(100dvh - 398px),585px) auto}
+ #castNameplate{gap:7px;padding:13px 11px 1px}
+ #castName{font-size:clamp(1.42rem,6.5vw,2rem)}
+ #castRole{font-size:1.0625rem}
+ #castNameplate button,#turntable button{width:48px;height:48px}
+ #turntable button{font-size:1.65rem}
+ #castActions{gap:9px;padding:3px 11px 14px}
+ #castActions button{font-size:1.0625rem;padding:.47em .23em;min-height:48px}
+ #castList{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));overflow:visible;padding:9px 12px 28px}
+ #castList button{align-content:center}
+ #castCount{padding:12px 14px 0}
+}
+@media(max-width:540px){
+ #castFind{grid-template-columns:1fr}
+ #castShow{grid-template-rows:auto clamp(230px,calc(100dvh - 425px),520px) auto}
+}
+@media(min-width:635px) and (max-width:920px) and (max-height:510px){
+ dialog.screening{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .screening header{padding:6px 12px}
+ #studio{grid-template-columns:35% minmax(0,1fr);grid-template-rows:auto minmax(135px,1fr);grid-template-areas:"find show" "list show";font-size:1.063rem}
+ #castFind{grid-template-columns:minmax(0,1fr);padding:9px 11px 0;gap:8px}
+ #castCount{padding:5px 12px 0}
+ #castList{overflow:auto;grid-template-columns:1fr;padding:8px 11px 12px}
+ #castShow{grid-template-rows:auto minmax(154px,1fr) auto}
+ #castActions{padding:2px 10px 8px;gap:8px}
+ #castActions button{min-height:48px}
+ #castNameplate{padding:5px 10px 0}
+ #castName{font-size:1.45rem}
+ #castRole{margin-top:2px;font-size:1.0625rem}
+ #turntable button,#castNameplate button{width:48px;height:48px}
+}
+@media(forced-colors:active){#studio button,#castShow button,#castList button{border:2px solid ButtonText}}
+
+#loading{
+ position:fixed;inset:0;z-index:12;background:#151329;display:grid;place-items:center;
+ padding:clamp(1rem,5vw,4rem);overflow:auto;overscroll-behavior:contain
+}
+#loading>div{display:grid;gap:1rem;width:min(100%,28rem)}
+#loading h1{font-weight:900;font-size:clamp(2.8rem,10vw,4.8rem);letter-spacing:-.045em;line-height:1.05;color:var(--gold)}
+#loading p{font-size:clamp(1.25rem,4vw,1.55rem)}
+#loading progress{width:100%;height:1.5rem;accent-color:var(--gold)}
+#loading a,#options a{display:flex;align-items:center;width:fit-content;min-height:48px;color:var(--paper);text-underline-offset:.22em}
+#loading a:focus-visible,#options a:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.insideChat #conversation #quick{display:flex;gap:9px;flex-wrap:wrap}
+.insideChat #conversation #quick button{flex:1 1 7rem;white-space:normal;overflow-wrap:anywhere}
+.insideChat #conversation #quick #offer{background:var(--gold);color:var(--ink)}
+.insideChat #conversation #quick :disabled{opacity:.75}
+.insideChat #conversation #target{margin-right:auto}
+.insideChat #response:focus-visible{outline-offset:-3px}
+@media(max-height:560px){.insideChat #conversation:not(.reading){overflow-y:auto}}
+@media(max-width:420px){
+ .insideChat #conversation:not(.reading){max-height:66dvh}
+ .insideChat #conversation #response{max-height:30dvh}
+}
+
+</style>
+</head>
+<body>
+<section id="loading" aria-label="Start Jazztown" data-parts='[{"file":"cast-46ece2c20c2834da.bin","bytes":4709872,"lead":0},{"file":"cast-ed5e3e6e5e3b6d0d.bin","bytes":5383278,"lead":1},{"file":"cast-30ecb46b235775f8.bin","bytes":5124553,"lead":2},{"file":"cast-3ba90562a81f628b.bin","bytes":5486637,"lead":3},{"file":"cast-2dc5812a03583e62.bin","bytes":3225482},{"file":"cast-522a3a1c7cdf12fe.bin","bytes":3165167},{"file":"cast-f70c4ba9b2ed61a7.bin","bytes":3260332},{"file":"cast-6b6a22e5ab6172fb.bin","bytes":3434127},{"file":"cast-9e10fc9e86dc69bd.bin","bytes":3239456},{"file":"cast-c0b0102753dc8a82.bin","bytes":945817}]'>
+ <div>
+  <h1>Jazztown</h1>
+  <p role="status" aria-live="polite">Loading Halsted Street…</p>
+  <progress aria-label="Loading Jazztown" max="100" value="0"></progress>
+  <button class="primary" hidden>Try again</button>
+  <noscript>Turn on JavaScript to walk through Jazztown.</noscript>
+  <a href="/toys/jazztown">Back to the game page</a>
+ </div>
+</section>
+
+<div id="town" inert>
+<canvas tabindex="-1" aria-label="Jazztown, Clampett. Walk with W A S D and look with the arrow keys. Press H for controls."></canvas>
+<div id="hud">
+ <div id="cast"><button id="follow" aria-live="polite">Follow a toon</button><button id="leave" hidden>Walk freely</button><button id="outside" hidden>Step outside</button><button id="places" aria-haspopup="dialog" aria-keyshortcuts="B">Places</button><span id="placeName" hidden></span></div>
+ <button id="sound">Enable sound</button>
+ <button id="help" aria-haspopup="dialog">Controls</button>
+</div>
+<div id="pad"><i></i><button aria-label="Walk forward" data-k="w">↑</button><i></i><button aria-label="Step left" data-k="a">←</button><button aria-label="Walk backward" data-k="s">↓</button><button aria-label="Step right" data-k="d">→</button></div>
+<div id="lower">
+ <button id="inspect" aria-haspopup="dialog" aria-keyshortcuts="C" hidden>View character · C</button>
+ <button id="enter" class="primary" aria-keyshortcuts="E" hidden>Enter</button>
+ <div id="talkActions">
+  <button id="invite" hidden>Talk</button>
+  <button id="other" hidden>Talk</button>
+  <button id="inviteBoth" aria-keyshortcuts="J" hidden>Join both · J</button>
+  <button id="friendsButton" aria-haspopup="dialog" aria-keyshortcuts="I" hidden>Meet a friend</button>
+ </div>
+ <div role="status" id="caption" hidden><b id="speaker"></b><span id="words"></span></div>
+ <aside><b>W A S D</b> Walk <i></i> <b>Drag or arrows</b> Look</aside>
+</div>
+<section id="conversation" aria-label="Conversation" hidden>
+ <header><b id="target"></b><button id="end">Leave</button></header>
+ <div id="transcript">
+  <div id="chatInfo"><div role="status" id="status"></div><button id="readChat" aria-controls="reader" hidden>Read chat</button></div>
+  <div role="log" id="response" tabindex="0" aria-label="Toon replies"></div>
+ </div>
+ <section id="reader" aria-labelledby="recentTitle" hidden>
+  <header><h2 id="recentTitle">Recent chat</h2><button class="primary" id="resumeChat">Back</button></header>
+  <div id="chatLines" role="region" aria-label="Recent dialogue" tabindex="0"></div>
+ </section>
+ <div id="quick" hidden><button id="offer">Order</button><button id="tip">Local tip</button></div>
+
+</section>
+<dialog aria-labelledby="controls-title">
+ <header><h1 id="controls-title">Jazztown</h1><button class="primary" id="back" autofocus>Back</button></header>
+ <section id="studio" aria-label="Character viewer" hidden>
+  <div id="castFind">
+   <label for="castSearch" class="sr">Find by name, appearance, role or place</label>
+   <input type="search" id="castSearch" placeholder="Name or appearance" autocomplete="off" spellcheck="false">
+   <label for="castGroup" class="sr">Show characters from</label>
+   <select id="castGroup">
+    <option value="all">All characters</option>
+    <option value="book">The Two-Flat Toons</option>
+    <option value="local">Halsted regulars</option>
+   </select>
+  </div>
+  <div id="castShow">
+   <div id="castNameplate">
+    <button id="prevCast" aria-label="Previous character" title="Previous character">‹</button>
+    <div aria-live="polite" aria-atomic="true">
+     <h2 id="castName"></h2>
+     <p id="castRole"></p>
+    </div>
+    <button id="nextCast" aria-label="Next character" title="Next character">›</button>
+   </div>
+   <div id="turntable">
+    <canvas id="castModel" tabindex="0" aria-label="Character model" aria-describedby="castDescription turnTips"></canvas>
+    <p id="castDescription" class="sr"></p>
+    <p id="turnTips" class="sr">Drag, or use the left and right arrows to turn. Up and down change character.</p>
+    <p id="castLoad" role="status"></p>
+    <span id="castShadow" aria-hidden="true"></span>
+    <button id="turnLeft" aria-label="Turn left" title="Turn left"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c2-5 7-8 13-8a11 11 0 1 1-8 19M4 5v9h9"/></svg></button>
+    <button id="turnRight" aria-label="Turn right" title="Turn right"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c2-5 7-8 13-8a11 11 0 1 1-8 19M4 5v9h9"/></svg></button>
+   </div>
+   <div id="castActions" role="group" aria-label="Character controls">
+    <button id="castWalk" aria-pressed="false">Walk</button>
+    <button id="castWave">Wave</button>
+    <button id="castZoom" aria-pressed="false">Close-up</button>
+   </div>
+  </div>
+  <div id="castRoster">
+   <div id="castCount" role="status"></div>
+   <div id="castList" role="group" aria-label="Matching characters"></div>
+  </div>
+ </section>
+ <section id="directory" tabindex="0" aria-label="Choose a place on Halsted" hidden></section>
+ <section id="friends" tabindex="0" aria-label="Meet a friend" hidden>
+  <p id="meetPlace"></p>
+  <h2>One on one</h2>
+  <button data-meet="0">Benny</button><button data-meet="1">Fenton</button>
+  <button data-meet="2">Valerie</button><button data-meet="3">Ky</button>
+  <h2>Three-way conversation</h2>
+  <button data-meet="0" data-pair>Benny &amp; Fenton</button>
+  <button data-meet="2" data-pair>Valerie &amp; Ky</button>
+  <p>Pick a question and watch the toons answer. Select Read chat for the full conversation.</p>
+ </section>
+ <div id="options" tabindex="0" role="region" aria-label="Street controls">
+  <button id="browse" class="primary">Visit a bar or shop</button>
+  <button id="viewCast" aria-keyshortcuts="C">View the cast · C</button>
+  <div class="pair">
+   <label>Light and weather<select id="weather">
+    <option value="day">Daylight</option><option value="sunset">Sunset</option><option value="midnight">Midnight</option><option value="rain">Rain at night</option>
+   </select></label>
+   <label>Graphics<select id="quality">
+    <option value="cinematic">Cinematic</option><option value="balanced">Balanced</option><option value="light">Performance</option>
+   </select></label>
+  </div>
+  <section>
+   <h2>Walk from here</h2>
+   <div class="pair">
+    <button id="reset">Street entrance</button><button id="legacy">Legacy Walk</button>
+    <button id="roscoe">Roscoe Street</button><button id="melrose">Melrose Street</button>
+    <button id="jazzWall">Jazz mural</button><button id="prideWall">Pride mural</button>
+   </div>
+  </section>
+  <div class="pair"><button id="pause">Pause motion</button><button id="cc">Hide captions</button></div>
+  <button id="hide">Hide controls · Tap or press V to return</button>
+  <details id="instructions"><summary>Walking and talking</summary>
+   <div id="keys"><b>W A S D</b> <span>Walk or use the on-screen arrows.</span><b>Arrow keys</b> <span>Look around, or drag the view.</span>
+    <b>B</b><span>Choose a bar, shop or theater on Halsted.</span>
+    <b>E</b><span>Enter or step outside. You can also walk through a door or tap it from the sidewalk.</span>
+    <b>F</b><span>Follow a street toon or look at the next person inside.</span><b>T</b><span>Talk to the toon in front of you. Pick a question or reply.</span>
+    <b>J</b><span>Join the conversation inside. Look in Places for visiting friends. You can also tap a local to talk one on one. Try their special or ask for a tip.</span>
+    <b>I</b><span>Meet Benny, Fenton, Valerie or Ky inside for a conversation.</span>
+    <b>Esc</b><span>Leave a conversation, stop following or step outside.</span>
+    <b>M</b><span>Hear or mute conversations on the street and inside.</span><b>P</b><span>Pause or resume motion.</span>
+    <b>V</b><span>Hide or restore controls.</span><b>R</b><span>Return to the street entrance.</span><b>H</b><span>Open these controls.</span>
+   </div>
+  </details>
+  <a href="/toys/jazztown">Back to the game page</a>
+  <details><summary>About the Legacy Walk</summary>
+   <p>Jazztown brings the look of North Halsted Street in Chicago’s Boystown to Clampett. The rainbow pylons mark the Legacy Walk, an outdoor museum celebrating LGBTQ+ history.</p>
+   <p>Chicago dedicated the streetscape in 1998. The Legacy Walk opened in 2012. In Jazztown, the bronze panels tell that history. The real panels honor people and events.</p>
+  </details>
+ </div>
+</dialog>
+<div id="announce" class="sr" role="status"></div>
+</div>
+<script type="module" src="start-MCUFBPAB.js"></script>
+</body>
+</html>

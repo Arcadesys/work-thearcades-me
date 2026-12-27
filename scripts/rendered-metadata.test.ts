@@ -190,3 +190,22 @@ test('Little Buddy is featured and the article renders its captioned hero before
   assert.match(article.slice(figure, opening), /Little Buddy body design render\./);
   assert.equal((article.slice(0, article.indexOf('</article>')).match(/src="\/images\/blog\/little-buddy-body-render\.png"/g) ?? []).length, 1);
 });
+
+test('Jazztown has a single indexable game page with a playable link and its own cover', () => {
+  const route = '/toys/jazztown';
+  const source = html(route);
+  const address = SITE_URL + route;
+  assert.deepEqual(canonicals(source), [address]);
+  assert.deepEqual(ogUrls(source), [address]);
+  assert.deepEqual(all(source, /<meta property="og:image" content="([^"]*)"/g), [address + '/cover.jpg']);
+  assert.deepEqual(all(source, /<meta property="og:image:alt" content="([^"]*)"/g).map(alt => alt.includes('Benny') && alt.includes('Fenton')), [true]);
+  assert(source.includes('href="/toys/jazztown/play.html"'));
+  assert(source.includes('href="/toys/jazztown/play.html#visit/benny"'));
+  const shelf = html('/toys');
+  assert(shelf.includes('href="/toys/jazztown"'));
+  assert(shelf.includes('Walk into Jazztown'));
+  assert(shelf.includes('Start driving'));
+  const sitemap = readFileSync(join(APP_DIR, 'sitemap.xml.body'), 'utf8');
+  assert(sitemap.includes(address + '<'));
+  assert(!sitemap.includes(address + '/play.html'));
+});

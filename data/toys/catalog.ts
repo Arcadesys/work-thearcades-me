@@ -29,6 +29,7 @@ export type ToyCatalogEntry = {
     }
   | {
       completionMode: 'arcade';
+      action: string;
       outcomeCount?: never;
       nextToyId?: never;
     }
@@ -172,6 +173,25 @@ export const TOY_CATALOG: readonly ToyCatalogEntry[] = [
     description:
       'A 3D driving game about wrecking your rivals: slam them into traffic, grind them on the rail, and keep your boost full.',
     completionMode: 'arcade',
+    action: 'Start driving',
     isNew: true,
+  },
+  {
+    id: 'jazztown',
+    title: 'Jazztown',
+    href: '/toys/jazztown',
+    kind: '3D walking game',
+    status: 'Playable now',
+    description:
+      'Follow Benny, Fenton, Valerie and Ky down Halsted Street. Duck into a bar or shop and join the conversation.',
+    completionMode: 'arcade',
+    action: 'Walk into Jazztown',
+    isNew: true,
+    image: {
+      src: '/toys/jazztown/cover.jpg',
+      alt: 'Benny the rabbit and Fenton the fox talking between rainbow pylons on Halsted Street at sunset',
+      width: 1536,
+      height: 864,
+    },
   },
 ];

@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 
 import { TOY_CATALOG } from '@/data/toys/catalog';
 
-test('uses public Vercel Blob artwork for catalog cards', () => {
+test('catalog artwork is a shipped cover or a public Vercel Blob', () => {
   for (const toy of TOY_CATALOG) {
     if (!toy.image) continue;
+    if (toy.image.src === `${toy.href}/cover.jpg`) {
+      assert.ok(existsSync(`public${toy.image.src}`), `missing cover for ${toy.id}`);
+      continue;
+    }
 
     assert.ok(
       /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//.test(

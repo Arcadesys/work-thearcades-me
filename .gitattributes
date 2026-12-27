@@ -1,1 +1,4 @@
 *.pdf binary
+
+# Compiled chunks from the web edition of Jazztown.
+public/toys/jazztown/*.js -diff linguist-generated=true

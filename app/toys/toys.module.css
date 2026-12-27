@@ -45,15 +45,25 @@
 }
 
 .toyLink {
+  /* The cover and its copy sit on a dark surface in both site themes. */
+  --fg: #fff8f1;
+  --fg-muted: #e2e1ef;
+  --neon-pink: #ff83ca;
+  --accent: #ffdc80;
   display: grid;
   grid-template-rows: 220px minmax(0, 1fr);
   height: 100%;
   overflow: hidden;
   color: var(--fg);
-  background: rgba(10, 10, 24, 0.9);
+  background: #14142a;
   border: 2px solid var(--neon-pink);
   border-radius: var(--radius-lg);
   text-shadow: none;
+}
+
+.toyLink:focus-visible {
+  outline: 4px solid var(--text);
+  outline-offset: 5px;
 }
 
 .toyLink:hover {
