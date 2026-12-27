@@ -45,6 +45,7 @@ const projectTags: Record<string, string[]> = {
   'bunch-chatgpt-oauth-failure-analysis': ['bunch'],
   'four-stages-nobody-tells-you-about': ['ai-enablement'],
   'claude-design-and-the-novel-t': ['novel-t'],
+  'the-first-prototype-had-me-cackling': ['fur-and-fenders'],
 };
 export function relatedPosts(study: typeof caseStudies[number]) {
   const posts = publicPosts();
