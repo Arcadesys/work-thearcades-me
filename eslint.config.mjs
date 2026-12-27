@@ -9,5 +9,5 @@ export default defineConfig([
     files: ['components/toys/**'],
     rules: { 'react-hooks/set-state-in-effect': 'off' },
   },
-  globalIgnores(['.next/**', 'node_modules/**']),
+  globalIgnores(['.next/**', 'node_modules/**', 'public/toys/afterglow-impact/**']),
 ]);

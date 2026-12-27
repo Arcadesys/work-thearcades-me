@@ -27,6 +27,11 @@ export type ToyCatalogEntry = {
       outcomeCount?: never;
       nextToyId?: never;
     }
+  | {
+      completionMode: 'arcade';
+      outcomeCount?: never;
+      nextToyId?: never;
+    }
 );
 
 export const TOY_CATALOG: readonly ToyCatalogEntry[] = [
@@ -157,5 +162,16 @@ export const TOY_CATALOG: readonly ToyCatalogEntry[] = [
       width: 1536,
       height: 1024,
     },
+  },
+  {
+    id: 'afterglow-impact',
+    title: 'Afterglow Impact',
+    href: '/toys/afterglow-impact',
+    kind: 'Arcade racer',
+    status: 'Playable now',
+    description:
+      'A 3D driving game about wrecking your rivals: slam them into traffic, grind them on the rail, and keep your boost full.',
+    completionMode: 'arcade',
+    isNew: true,
   },
 ];

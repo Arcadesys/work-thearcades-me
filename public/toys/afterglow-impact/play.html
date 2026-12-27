@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afterglow Impact</title>
+<meta name="description" content="A 3D arcade driving game about wrecking your rivals.">
+<link rel="canonical" href="https://work.thearcades.me/toys/afterglow-impact">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Saira+Semi+Condensed:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--sun:#ffb32c;--hot:#ff5a1f}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#1c1410;color:#fff;font:500 17px/1.4 "Saira Semi Condensed",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.d,h1,h2,#pop b{font-family:"Racing Sans One","Saira Semi Condensed",Impact,sans-serif;font-weight:400;line-height:1}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 2px 8px #000a}
+.run #hud{opacity:1}
+#hud>div{position:absolute}
+#score{left:28px;top:22px}#score .d{font-size:64px;color:var(--sun)}#score span{display:block}
+#near{right:28px;top:26px;font-weight:700;font-size:20px}
+#radio{right:28px;top:62px;width:240px;pointer-events:auto}#radio iframe{display:block;border:0}#track{display:block;font-weight:700;font-size:16px;margin-top:6px}
+#dash{right:28px;bottom:24px;text-align:right}#kmh{font-size:88px}
+#boost{left:28px;bottom:32px;width:min(340px,38vw)}#boost i{display:block;height:16px;background:#0009;transform:skewX(-20deg);overflow:hidden}#fuel{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--sun));transform-origin:0 0}#boost.full #fuel{background:#7fd4ff}
+#pop{left:0;right:0;top:19%;text-align:center;opacity:0;transition:opacity .25s}#pop.on{opacity:1}#pop b{display:block;font-size:38px}#pop.big b{font-size:clamp(46px,8vw,96px);color:var(--sun)}#pop span{font-size:21px;font-weight:700}
+@media(max-width:1300px){#pop{top:310px}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:clamp(20px,5vw,60px);background:linear-gradient(0deg,#120b07d9,#120b0730 60%,#0000)}.screen[hidden]{display:none}
+h1{font-size:clamp(58px,12vw,150px);margin:0;color:var(--sun);text-shadow:0 4px 24px #0009}h2{font-size:60px;margin:0}
+p{margin:0;max-width:62ch;font-size:19px;text-shadow:0 1px 6px #000}
+.row{display:flex;gap:12px;flex-wrap:wrap}button{font:700 22px/1 "Saira Semi Condensed",sans-serif;padding:18px 30px;border:0;background:var(--sun);color:#1c1008;cursor:pointer}button.alt{background:#fff}button:disabled{opacity:.6}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.exit{align-self:center;padding:12px 6px;color:#fff;font-weight:700;text-underline-offset:4px}
+kbd{font:700 15px/1 inherit;background:#fff;color:#1c1008;padding:3px 7px;border-radius:3px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud"><div id="score"><div class="d" id="downs">0</div><span>Takedowns</span><span id="chain"></span></div><div id="near"></div><div id="radio"><div id="yt"></div><span id="track"></span></div><div id="pop" role="status"></div><div id="boost"><span>Boost</span><i><b id="fuel"></b></i></div><div id="dash"><span class="d" id="kmh">0</span> km/h</div></div>
+<section class="screen" id="title"><h1>Afterglow Impact</h1><p><kbd>↑</kbd> gas, <kbd>↓</kbd> brake, <kbd>←</kbd> <kbd>→</kbd> steer, or WASD. <kbd>Shift</kbd> boost, <kbd>Space</kbd> drift, <kbd>C</kbd> camera, <kbd>P</kbd> pause, <kbd>N</kbd> next track, <kbd>M</kbd> mute. Gamepads work too.</p><p>Slam the three rivals into traffic, or pin them on the rail and grind. The rail won't wreck you. Nudge slower traffic from behind to send it flying. Oncoming lanes, drifts and near misses fill your boost.</p><div class="row"><button id="start" disabled>Loading…</button><a class="exit" href="/toys/afterglow-impact">Leave game</a></div></section>
+<section class="screen" id="pause" hidden><h2>Paused</h2><div class="row"><button id="resume">Keep driving</button><button class="alt" id="restart">Start over</button><a class="exit" href="/toys/afterglow-impact">Leave game</a></div></section>
+<script type="module" src="physics/main.js"></script>
+</body>
+</html>
