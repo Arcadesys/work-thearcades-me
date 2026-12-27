@@ -8,7 +8,7 @@ test('Heinlein leads the homepage and its project page is keyboard accessible', 
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('#work > article').first()).toHaveAttribute('id', 'heinlein-case');
-  const explore = page.locator('#top').getByRole('link', { name: 'Explore Heinlein' });
+  const explore = page.locator('#top').getByRole('link', { name: 'Read the Heinlein case study' });
   await expect(explore).toBeVisible();
   await expect(explore).toHaveAttribute('href', '/work/heinlein');
   await page.locator('#heinlein-case img').scrollIntoViewIfNeeded();

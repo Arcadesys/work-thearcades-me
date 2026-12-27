@@ -111,7 +111,7 @@ export default function Home() {
                 <span><Link href="/work/ai-enablement">{hero.evidence}</Link> at ActiveCampaign, as part of the broader transformation effort.</span>
               </p>
               <div className="btn-row">
-                <Link className="btn btn-gradient" href="/work/heinlein">Explore Heinlein<Arrow /></Link>
+                <Link className="btn btn-gradient" href="/work/heinlein">Read the Heinlein case study<Arrow /></Link>
                 <Link className="btn btn-outline" href="/engineering">Technical tour</Link>
                 <Link className="btn btn-outline" href={site.resumeUrl} data-funnel-event="resume_click" data-funnel-placement="hero">Résumé</Link>
               </div>
