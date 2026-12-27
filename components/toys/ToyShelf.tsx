@@ -42,7 +42,7 @@ function actionLabel(
   progress: ToyProgress | undefined,
 ): string {
   if (toy.completionMode === 'tabletop') return 'Read the module';
-  if (toy.completionMode === 'arcade') return 'Start driving';
+  if (toy.completionMode === 'arcade') return toy.action;
   if (progress && !progress.atEnding && progress.visitedPassageIds.length > 1) {
     return 'Continue playing';
   }
