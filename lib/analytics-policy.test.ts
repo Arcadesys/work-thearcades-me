@@ -146,3 +146,17 @@ test('engagement and conversion properties are finite, versioned and stage names
   assert.equal(event('subscribe_request_failed', {})?.properties.conversion_stage, 'request_failed');
   assert.equal(event('$pageview', { pathname: '/newsletter/verify' }), null);
 });
+
+test('all published case studies keep their public path and emit a study slug', async () => {
+  const { caseStudies } = await import('./content');
+  const { readingContentType } = await import('./analytics-policy');
+  for (const { slug } of caseStudies) {
+    const path = '/work/' + slug;
+    assert.equal(safePath(path), path);
+    assert.equal(caseStudySlug(path), slug);
+    assert.equal(readingContentType(path), 'case_study');
+    assert.equal(safePath(path + '/private'), '/other');
+  }
+  assert.equal(caseStudySlug('/work/unknown'), undefined);
+  assert.equal(safePath('/work/unknown'), '/other');
+});
