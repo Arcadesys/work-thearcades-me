@@ -219,3 +219,17 @@ test('public articles and studies offer sharing and only curated posts link to f
   assert.match(html('/work/heinlein'), /class="reading-share"/);
   assert.match(html('/blog/my-writing-harness'), /novels\/it-takes-a-zoo\/cold-boot\?utm_source=work&amp;utm_medium=site&amp;utm_campaign=reading_handoff/);
 });
+
+test('LinkedIn cards retain post paths without indexing copies of the triage page', () => {
+  const sitemap = readFileSync(join(APP_DIR, 'sitemap.xml.body'), 'utf8');
+  for (const hook of ['one-task', 'what-changed']) {
+    const path = '/layoff-triage/linkedin/' + hook;
+    const source = html(path);
+    assert.deepEqual(ogUrls(source), [SITE_URL + path]);
+    assert(source.includes('property="og:image" content="' + SITE_URL + '/layoff-triage/opengraph-image"'));
+    assert.deepEqual(canonicals(source), []);
+    assert.match(source, /name="robots" content="noindex, follow"/);
+    assert.match(source, /data-funnel-event="triage_skill_download"/);
+    assert(!sitemap.includes(path));
+  }
+});
