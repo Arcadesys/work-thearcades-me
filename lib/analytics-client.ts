@@ -1,3 +1,4 @@
+import { triageHook } from './triage-links';
 import posthog from 'posthog-js';
 import { campaignProperties, caseStudySlug, collectionEnvironment, isPrivateAnalyticsPath, outgoingEvent, readingContentType, referrerDomain, safePath, sanitizeProperties, type AnalyticsEvent } from './analytics-policy';
 import { sanitizeEngagement, type EngagementSnapshot } from './reading-engagement';
@@ -28,14 +29,19 @@ export function initializeAnalytics() {
     sessionStorage.setItem('work-analytics-check', '1');
     sessionStorage.removeItem('work-analytics-check');
 
+    const hook = triageHook(location.pathname);
+    const explicit = campaignProperties(location.search);
+    const campaign = hook && !Object.keys(explicit).length
+      ? { utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'triage_jan27', utm_content: hook }
+      : explicit;
     entry = {
-      ...campaignProperties(location.search),
+      ...campaign,
       landing_page: safePath(location.pathname),
       referring_domain: referrerDomain(document.referrer),
     };
 
     const savedEntry = sessionStorage.getItem('work-analytics-entry');
-    if (savedEntry) {
+    if (savedEntry && !hook) {
       const saved = sanitizeProperties(JSON.parse(savedEntry));
       entry = Object.fromEntries(
         Object.entries(saved).filter(

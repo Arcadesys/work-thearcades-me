@@ -54,3 +54,42 @@ test('verification and unsubscribe pages cannot initialize or emit token-bearing
   location.pathname = '/newsletter/unsubscribe'; initializeAnalytics(); track('$pageview');
   assert.equal(init.mock.calls.length, 0); assert.equal(capture.mock.calls.length, 0);
 });
+
+test('LinkedIn card paths survive query stripping, persist through download, and respect explicit tags', t => {
+  const location = browser(t, '/layoff-triage/linkedin/one-task');
+  t.mock.method(posthog, 'init', () => posthog);
+  const capture = t.mock.method(posthog, 'capture', () => undefined);
+  const read = (path: string, search = '') => {
+    location.pathname = path;
+    location.search = search;
+    initializeAnalytics();
+    track('$pageview');
+    return outgoingEvent({ event: '$pageview', uuid: 'event-id', timestamp: new Date(), properties: capture.mock.calls.at(-1)?.arguments[1] ?? {} }, 'test-token')?.properties;
+  };
+  const first = read(location.pathname, '?trk=feed');
+  assert.equal(first?.utm_source, 'linkedin');
+  assert.equal(first?.utm_medium, 'social');
+  assert.equal(first?.utm_campaign, 'triage_jan27');
+  assert.equal(first?.utm_content, 'one-task');
+  assert.equal(first?.$pathname, '/layoff-triage');
+  assert.equal(read('/resume')?.utm_content, 'one-task');
+  assert.equal(read('/layoff-triage/linkedin/what-changed')?.utm_content, 'what-changed');
+  track('triage_skill_download');
+  assert.equal(capture.mock.calls.at(-1)?.arguments[1]?.utm_content, 'what-changed');
+  const qa = read(location.pathname, '?utm_campaign=analytics-verification');
+  assert.equal(qa?.utm_campaign, 'analytics-verification');
+  assert.equal(qa?.utm_source, undefined);
+});
+
+test('ordinary LinkedIn referrals do not fabricate post attribution', t => {
+  const location = browser(t, '/layoff-triage');
+  location.search = '';
+  Object.defineProperty(document, 'referrer', { value: 'https://www.linkedin.com/feed/?private=1' });
+  t.mock.method(posthog, 'init', () => posthog);
+  const capture = t.mock.method(posthog, 'capture', () => undefined);
+  initializeAnalytics();
+  track('$pageview');
+  const result = outgoingEvent({ event: '$pageview', uuid: 'event-id', timestamp: new Date(), properties: capture.mock.calls[0].arguments[1] ?? {} }, 'test-token');
+  assert.equal(result?.properties.$referring_domain, 'www.linkedin.com');
+  assert.equal(result?.properties.utm_campaign, undefined);
+});

@@ -1,3 +1,4 @@
+import { triageHook } from './triage-links';
 import { sanitizeEngagement } from './reading-engagement';
 
 export const eventNames = ['$pageview', 'case_study_view', 'resume_click', 'contact_click', 'booking_click', 'triage_skill_download', 'image_ratchet_skill_download', 'subscribe_submit_intent', 'subscribe_request_accepted', 'campaign_landing', 'subscribe_verification_requested', 'subscribe_request_failed', 'reading-engagement', 'toy_started', 'first_choice_made', 'toy_completed', 'toy_restarted', 'next_toy_started'] as const;
@@ -32,6 +33,7 @@ export function collectionEnvironment(hostname: string, environment?: string, pr
 }
 
 export function safePath(path: string) {
+  if (triageHook(path)) return '/layoff-triage';
   // Public route shapes only; unknown paths cannot leak user-entered URL data.
   return /^\/(?:work-with-me|resume|privacy|layoff-triage|engineering|guides(?:\/how-to-make-ai-generated-pictures-that-arent-slop)?|blog(?:\/(?:tag\/)?[a-z0-9-]+)?|work\/(?:heinlein|bunch|guaranteed-rate|ai-enablement|job-search-cockpit))?\/?$/.test(path) ? path : '/other';
 }
@@ -108,7 +110,10 @@ export function sanitizeProperties(properties: Record<string, unknown>) {
     clean.$pathname = pathname;
     clean.$current_url = `https://${hostname}${pathname}`;
   }
-  if (referringDomain) clean.$referrer = `https://${referringDomain}`;
+  if (referringDomain) {
+    clean.$referrer = `https://${referringDomain}`;
+    clean.$referring_domain = referringDomain;
+  }
 
   clean.$process_person_profile = false;
   clean.$geoip_disable = true;
