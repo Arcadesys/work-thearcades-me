@@ -226,6 +226,7 @@ test('LinkedIn cards retain post paths without indexing copies of the triage pag
     const path = '/layoff-triage/linkedin/' + hook;
     const source = html(path);
     assert.deepEqual(ogUrls(source), [SITE_URL + path]);
+    assert(source.includes('property="og:image" content="' + SITE_URL + '/layoff-triage/opengraph-image"'));
     assert.deepEqual(canonicals(source), []);
     assert.match(source, /name="robots" content="noindex, follow"/);
     assert.match(source, /data-funnel-event="triage_skill_download"/);

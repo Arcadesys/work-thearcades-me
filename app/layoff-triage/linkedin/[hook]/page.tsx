@@ -8,11 +8,13 @@ export const generateStaticParams = () => triageHooks.map(hook => ({ hook }));
 export async function generateMetadata({ params }: { params: Promise<{ hook: string }> }): Promise<Metadata> {
   const { hook } = await params;
   // A separate social identity, never a second search result.
+  const images = [{ url: '/layoff-triage/opengraph-image', alt: 'Career Coach in a Bottle: The Layoff Triage Skill' }];
   return {
     ...metadata,
     alternates: null,
     robots: { index: false, follow: true },
-    openGraph: { ...metadata.openGraph, url: triageLink(hook) },
+    openGraph: { ...metadata.openGraph, url: triageLink(hook), images },
+    twitter: { ...metadata.twitter, images },
   };
 }
 
